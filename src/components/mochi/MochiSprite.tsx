@@ -46,31 +46,38 @@ export function MochiSprite({ mode }: { mode: MochiMode }) {
 
   return (
     <svg viewBox="0 0 132 112" width="100%" height="100%" aria-hidden="true" focusable="false">
-      {/* tail: one continuous stepped curve */}
+      {/* tail: long curved tail, rounded cream tip, attached at the rump */}
       <g data-tail className="m-tail">
         <path
-          d="M54 86 L43 86 L43 74 L33 74 L33 54"
+          d="M52 88 C 40 90 31 82 28 70 C 25 58 28 46 36 38 C 42 32 47 30 50 27"
           fill="none"
           stroke={C.outline}
-          strokeWidth={13}
-          strokeLinejoin="miter"
+          strokeWidth={14}
+          strokeLinecap="round"
         />
         <path
-          d="M54 86 L43 86 L43 74 L33 74 L33 54"
+          d="M52 88 C 40 90 31 82 28 70 C 25 58 28 46 36 38 C 42 32 47 30 50 27"
           fill="none"
           stroke={C.fur}
-          strokeWidth={8}
-          strokeLinejoin="miter"
+          strokeWidth={9}
+          strokeLinecap="round"
         />
-        <polygon
-          points="29,56 37,56 37,49 33,45 29,49"
-          fill={C.cream}
-          stroke={C.outline}
-          strokeWidth={2.5}
+        <path
+          d="M46 30.5 L49.5 27.5"
+          stroke={C.cream}
+          strokeWidth={9}
+          strokeLinecap="round"
         />
-        <rect x="31" y="51" width="4" height="2" fill={C.creamShade} />
-        <rect x="40" y="79" width="7" height="3" fill={C.furDark} />
-        <rect x="29" y="66" width="8" height="3" fill={C.furDark} />
+        <circle cx="49.5" cy="27.5" r="4.5" fill={C.cream} />
+        <path
+          d="M47 30 L50 28"
+          stroke={C.creamShade}
+          strokeWidth={2}
+          strokeLinecap="round"
+          opacity="0.7"
+        />
+        <path d="M23.5 69 L31 67" stroke={C.furDark} strokeWidth={3} strokeLinecap="round" />
+        <path d="M24.5 55 L32 53" stroke={C.furDark} strokeWidth={3} strokeLinecap="round" />
       </g>
 
       {/* back legs */}
